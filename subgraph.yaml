@@ -6,61 +6,31 @@ schema:
 dataSources:
   - kind: ethereum
     name: StakingVault
-    network: base-sepolia
+    network: optimism-sepolia
     source:
-      address: "0x7487FD2eb2d82BB7Ac03e7fb2084cf56566aC9Bd"
       abi: StakingVault
+      address: "0xDcCC6BC8506d1312f66d8490aE149681E7923493"
       startBlock: 19500226
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.7
       language: wasm/assemblyscript
       entities:
-        - Approval
-        - DelegateChanged
-        - DelegateVotesChanged
-        - EIP712DomainChanged
-        - Initialized
-        - OwnershipTransferStarted
-        - OwnershipTransferred
         - RequestCancelled
         - RequestExecuted
-        - RewardConfigUpdated
-        - RewardsClaimed
         - Staked
-        - Transfer
         - UnstakeRequested
         - Unstaked
       abis:
         - name: StakingVault
           file: ./abis/StakingVault.json
       eventHandlers:
-        - event: Approval(indexed address,indexed address,uint256)
-          handler: handleApproval
-        - event: DelegateChanged(indexed address,indexed address,indexed address)
-          handler: handleDelegateChanged
-        - event: DelegateVotesChanged(indexed address,uint256,uint256)
-          handler: handleDelegateVotesChanged
-        - event: EIP712DomainChanged()
-          handler: handleEIP712DomainChanged
-        - event: Initialized(uint64)
-          handler: handleInitialized
-        - event: OwnershipTransferStarted(indexed address,indexed address)
-          handler: handleOwnershipTransferStarted
-        - event: OwnershipTransferred(indexed address,indexed address)
-          handler: handleOwnershipTransferred
         - event: RequestCancelled(indexed address,uint256)
           handler: handleRequestCancelled
         - event: RequestExecuted(indexed address,uint256)
           handler: handleRequestExecuted
-        - event: RewardConfigUpdated(uint256,uint256)
-          handler: handleRewardConfigUpdated
-        - event: RewardsClaimed(indexed address,uint256)
-          handler: handleRewardsClaimed
         - event: Staked(indexed address,uint256)
           handler: handleStaked
-        - event: Transfer(indexed address,indexed address,uint256)
-          handler: handleTransfer
         - event: UnstakeRequested(indexed address,uint256,uint256)
           handler: handleUnstakeRequested
         - event: Unstaked(indexed address,uint256)
