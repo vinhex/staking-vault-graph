@@ -1,0 +1,8 @@
+{
+  "base-sepolia": {
+    "StakingVault": {
+      "address": "0x7487FD2eb2d82BB7Ac03e7fb2084cf56566aC9Bd",
+      "startBlock": 19500226
+    }
+  }
+}
