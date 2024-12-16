@@ -1,8 +1,14 @@
 {
   "optimism-sepolia": {
     "StakingVault": {
-      "address": "0xDcCC6BC8506d1312f66d8490aE149681E7923493",
-      "startBlock": 19500226
+      "address": "0xbc249eda09a3c5724658cbc24a612efa6a080ba8",
+      "startBlock": 19921252
+    }
+  },
+  "base-sepolia": {
+    "StakingVault": {
+      "address": "0xf8c040cd9EbEad82830451Ba7B3b46BCd714b239",
+      "startBlock": 17938796
     }
   }
 }

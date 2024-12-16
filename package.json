@@ -4,6 +4,9 @@
   "scripts": {
     "codegen": "graph codegen",
     "build": "graph build",
+    "build:devnet": "graph build --network optimism-sepolia",
+    "build:testnet": "graph build --network base-sepolia",
+    "build:mainnet": "graph build --network base",
     "deploy": "graph deploy --node https://api.studio.thegraph.com/deploy/ staking-vault",
     "create-local": "graph create --node http://localhost:8020/ staking-vault",
     "remove-local": "graph remove --node http://localhost:8020/ staking-vault",
@@ -14,5 +17,7 @@
     "@graphprotocol/graph-cli": "0.89.0",
     "@graphprotocol/graph-ts": "0.32.0"
   },
-  "devDependencies": { "matchstick-as": "0.5.0" }
+  "devDependencies": {
+    "matchstick-as": "0.5.0"
+  }
 }
