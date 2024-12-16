@@ -58,3 +58,10 @@ type Unstaked @entity(immutable: true) {
   blockTimestamp: BigInt!
   transactionHash: Bytes!
 }
+
+type RewardsClaimed @entity {
+  id: Bytes!
+  user: Bytes!
+  amount: BigInt! # uint256
+  updatedAt: BigInt!
+}
