@@ -5,27 +5,19 @@ enum RequestState {
 }
 
 type Request @entity {
-  id: String!
-  user: Bytes! # address
-  amount: BigInt! # uint256
+  id: Bytes!
+  requestId: BigInt!
+  user: Bytes!
+  amount: BigInt!
+  state: RequestState!
   createdAt: BigInt!
   updatedAt: BigInt!
-  state: RequestState!
+  createdInfo: TransactionInfo!
+  updatedInfo: TransactionInfo!
 }
 
-type RequestCancelled @entity(immutable: true) {
+type TransactionInfo @entity(immutable: true) {
   id: Bytes!
-  user: Bytes! # address
-  requestId: BigInt! # uint256
-  blockNumber: BigInt!
-  blockTimestamp: BigInt!
-  transactionHash: Bytes!
-}
-
-type RequestExecuted @entity(immutable: true) {
-  id: Bytes!
-  user: Bytes! # address
-  requestId: BigInt! # uint256
   blockNumber: BigInt!
   blockTimestamp: BigInt!
   transactionHash: Bytes!
@@ -33,18 +25,8 @@ type RequestExecuted @entity(immutable: true) {
 
 type Staked @entity(immutable: true) {
   id: Bytes!
-  user: Bytes! # address
-  amount: BigInt! # uint256
-  blockNumber: BigInt!
-  blockTimestamp: BigInt!
-  transactionHash: Bytes!
-}
-
-type UnstakeRequested @entity(immutable: true) {
-  id: Bytes!
-  user: Bytes! # address
-  requestId: BigInt! # uint256
-  amount: BigInt! # uint256
+  user: Bytes!
+  amount: BigInt!
   blockNumber: BigInt!
   blockTimestamp: BigInt!
   transactionHash: Bytes!
@@ -52,8 +34,8 @@ type UnstakeRequested @entity(immutable: true) {
 
 type Unstaked @entity(immutable: true) {
   id: Bytes!
-  user: Bytes! # address
-  amount: BigInt! # uint256
+  user: Bytes!
+  amount: BigInt!
   blockNumber: BigInt!
   blockTimestamp: BigInt!
   transactionHash: Bytes!
@@ -62,6 +44,6 @@ type Unstaked @entity(immutable: true) {
 type RewardsClaimed @entity {
   id: Bytes!
   user: Bytes!
-  amount: BigInt! # uint256
+  amount: BigInt!
   updatedAt: BigInt!
 }

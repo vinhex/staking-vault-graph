@@ -10,5 +10,11 @@
       "address": "0xf8c040cd9EbEad82830451Ba7B3b46BCd714b239",
       "startBlock": 17938796
     }
+  },
+  "base": {
+    "StakingVault": {
+      "address": "0xE5E10Bf64CD32218CdbF501914B7A0d181934930",
+      "startBlock": 24972133
+    }
   }
 }
